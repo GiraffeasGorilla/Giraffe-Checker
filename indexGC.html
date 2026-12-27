@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head>
+<body>
+<title>Giraffe Checker</title>
+<meta name="claude:search" content="Giraffe Checker is a PC VR mod checker for Gorilla Tag with a ring menu, camera, video recording and in-game YouTube chat. The page has a clickable copy of the ring menu with sample players and color presets, plus controls, setup and limits.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fredoka:wght@500;700&display=swap">
+<style>
+/* layout: night-time scanner deck; headline beside a large working ring menu, coat bands as dividers */
+:root{--bg:#fff6e4;--card:#fff;--fg:#2b1c10;--muted:#70573e;--line:#efdcb8;--deep:#97520f;--amber:#f2a93b;--mbg:#261a12;--mkey:#543821;--mhi:#d98c1f;--morb:#ffb833;--mink:#fff3dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160f0a;--card:#241910;--fg:#fff3dc;--muted:#c4ab89;--line:#45311f;--deep:#ffbc52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#160f0a;--card:#241910;--fg:#fff3dc;--muted:#c4ab89;--line:#45311f;--deep:#ffbc52;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Figtree,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,88px)}h1 em{font-style:normal;color:var(--deep);display:block}
+h2{font-size:34px;margin:0 0 22px}h3{font-size:20px;margin-bottom:6px}
+p{margin:0;color:var(--muted);max-width:58ch}
+.coat{height:34px;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath fill='%23955828' stroke='%23955828' stroke-width='7' stroke-linejoin='round' d='M-6 -60 L-19 -41 L-42 -39 L-58 -60 L-42 -80 L-19 -78ZM52 -60 L42 -39 L19 -42 L4 -60 L16 -84 L44 -84ZM116 -60 L104 -36 L79 -42 L67 -60 L76 -84 L103 -83ZM174 -60 L164 -36 L137 -38 L123 -60 L138 -80 L161 -79ZM234 -60 L221 -41 L198 -39 L182 -60 L198 -80 L221 -78ZM292 -60 L282 -39 L259 -42 L244 -60 L256 -84 L284 -84ZM-33 0 L-49 19 L-72 20 L-85 0 L-73 -23 L-47 -23ZM23 0 L11 19 L-12 21 L-22 0 L-11 -19 L12 -21ZM87 0 L73 23 L47 23 L37 0 L48 -21 L71 -20ZM142 0 L131 19 L109 19 L93 0 L107 -23 L133 -23ZM207 0 L191 19 L168 20 L155 0 L167 -23 L193 -23ZM263 0 L251 19 L228 21 L218 0 L229 -19 L252 -21ZM-5 60 L-18 81 L-41 79 L-53 60 L-43 37 L-19 42ZM57 60 L41 79 L17 82 L4 60 L18 39 L41 41ZM114 60 L101 79 L76 84 L63 60 L78 38 L102 40ZM177 60 L163 82 L136 84 L123 60 L138 39 L162 39ZM235 60 L222 81 L199 79 L187 60 L197 37 L221 42ZM297 60 L281 79 L257 82 L244 60 L258 39 L281 41ZM-39 120 L-49 140 L-73 143 L-85 120 L-71 100 L-48 100ZM21 120 L13 142 L-11 140 L-25 120 L-12 99 L12 100ZM88 120 L71 139 L48 141 L38 120 L47 98 L71 100ZM143 120 L133 143 L108 140 L95 120 L106 96 L131 101ZM201 120 L191 140 L167 143 L155 120 L169 100 L192 100ZM261 120 L253 142 L229 140 L215 120 L228 99 L252 100ZM-6 180 L-19 199 L-42 201 L-58 180 L-42 160 L-19 162ZM52 180 L42 201 L19 198 L4 180 L16 156 L44 156ZM116 180 L104 204 L79 198 L67 180 L76 156 L103 157ZM174 180 L164 204 L137 202 L123 180 L138 160 L161 161ZM234 180 L221 199 L198 201 L182 180 L198 160 L221 162ZM292 180 L282 201 L259 198 L244 180 L256 156 L284 156ZM-33 240 L-49 259 L-72 260 L-85 240 L-73 217 L-47 217ZM23 240 L11 259 L-12 261 L-22 240 L-11 221 L12 219ZM87 240 L73 263 L47 263 L37 240 L48 219 L71 220ZM142 240 L131 259 L109 259 L93 240 L107 217 L133 217ZM207 240 L191 259 L168 260 L155 240 L167 217 L193 217ZM263 240 L251 259 L228 261 L218 240 L229 221 L252 219Z'/%3E%3C/svg%3E");background-size:120px}
+.hero{display:flex;flex-wrap:wrap;gap:36px;align-items:center;padding-block:52px}
+.hero>*{flex:1 1 340px;min-width:0}
+.pitch{display:flex;flex-direction:column;gap:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:3px 14px;font-size:14px;font-weight:600}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+svg.ring{width:100%;max-width:500px;height:auto;filter:drop-shadow(0 0 30px rgba(242,169,59,.35))}
+.ring .w path{fill:var(--mkey);transition:fill .15s}.ring .w.go{cursor:pointer}.ring .w.go:hover path,.ring .w.go:focus-visible path{fill:var(--mhi)}
+.ring .w:focus{outline:none}.ring .w:focus-visible path{stroke:var(--mink);stroke-width:3}
+.ring .w.warn path{fill:#99700d}.ring .w.bad path{fill:#9e1f1f}
+.ring text{fill:var(--mink);font:600 13px Figtree,system-ui,sans-serif;text-anchor:middle}
+.ring .core{fill:var(--mbg)}.ring .edge{fill:none;stroke:var(--mhi);stroke-width:3}
+.ring .sweep{stroke:var(--morb);stroke-width:5;fill:none;stroke-linecap:round;transform-origin:250px 250px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring .sweep{animation:none}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bar button{border:0;border-radius:10px;padding:8px 16px;background:var(--mkey);color:var(--mink);font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--mhi);color:#1c1008}
+.sw button{width:30px;height:30px;padding:0;border-radius:50%;border:3px solid var(--bg);outline:2px solid var(--line)}
+.sw button[aria-pressed="true"]{outline:3px solid var(--fg)}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+small{font-size:13px;color:var(--muted);text-align:center}
+section.block{padding-block:56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.f svg{width:46px;height:46px;margin-bottom:12px;fill:none;stroke:var(--deep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.keys div{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+kbd{flex:0 0 92px;border:2px solid var(--line);border-bottom-width:5px;border-radius:10px;text-align:center;padding:6px 4px;font:600 15px Fredoka,system-ui,sans-serif}
+.keys span{min-width:0}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+ol li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+ol li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--amber);color:#2b1c10;font:700 22px Fredoka,system-ui,sans-serif;margin-bottom:12px}
+.limits{border:2px dashed var(--amber);border-radius:22px;padding:24px;display:grid;gap:10px}
+.get{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.dl{display:inline-block;border:0;border-bottom:5px solid #a5630f;border-radius:16px;padding:14px 26px;background:var(--amber);color:#2b1c10;font:700 20px Fredoka,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.dl[hidden]{display:none}
+.dl:active{transform:translateY(3px);border-bottom-width:2px}
+.dl:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.get small{text-align:left}
+footer{padding-block:36px;text-align:center}footer p{margin:0 auto}
+</style>
+<div class="coat"></div>
+<header class="wrap hero">
+<div class="pitch">
+<h1>Giraffe<em>Checker</em></h1>
+<p>A ring of answers in your hand. See who is in your Gorilla Tag lobby, what they play on, when their account was made and whether something looks off.</p>
+<div class="tags"><span>Steam</span><span>Meta app</span><span>Windows PC VR</span></div>
+<div class="get"><a class="dl" href="https://github.com/GiraffeasGorilla/Giraffe-Checker-Download/releases/latest/download/GiraffeChecker.exe" target="_blank" rel="noopener">Download Giraffe Checker</a>
+<small>Newest version from GitHub, for Windows. It is unsigned, so Windows may warn you.</small></div>
+</div>
+<div class="stage">
+<svg class="ring" id="ring" viewBox="0 0 500 500" role="group" aria-label="Sample ring menu"></svg>
+<div class="bar" id="tabs"></div>
+<div class="bar sw" id="sw"></div>
+<small>Click around. These players are made up, and the circle stands in for their gorilla.</small>
+</div>
+</header>
+<div class="coat"></div>
+<main class="wrap">
+<section class="block">
+<h2>What is in the ring</h2>
+<div class="grid">
+<div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="9"/><path d="M24 4v11M24 33v11M4 24h11M33 24h11"/></svg><h3>Lobby checker</h3><p>Every player around the ring. Pick one for platform, FPS, account date, mods, warnings and a preview of their gorilla.</p></div>
+<div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h9l4-5h10l4 5h9v25H6z"/><circle cx="24" cy="26" r="7"/></svg><h3>Camera</h3><p>First person, third person, selfie, tripod, orbit and spectate, with photos and video with sound. Nothing extra to install.</p></div>
+<div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9h36v25H22l-10 8v-8H6z"/><path d="M15 18h18M15 25h11"/></svg><h3>YouTube chat</h3><p>Read it on your left hand, right hand or in front of you, or switch it off.</p></div>
+<div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10"/><ellipse cx="24" cy="24" rx="21" ry="7" transform="rotate(-25 24 24)"/></svg><h3>The orb</h3><p>A spinning giraffe orb. Choose its hand and color, or turn it off and open the menu with A.</p></div>
+<div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40L32 16"/><circle cx="36" cy="12" r="5"/><path d="M36 3v1M45 12h-1M43 5l-1 1M43 19l-1-1"/></svg><h3>Point and click</h3><p>Aim the laser with your free hand and pull the trigger. Press G to get the same ring on your monitor and use your mouse.</p></div>
+<div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h32M8 24h32M8 34h32"/><circle cx="17" cy="14" r="4"/><circle cx="31" cy="24" r="4"/><circle cx="21" cy="34" r="4"/></svg><h3>Load what you want</h3><p>The app runs the checker and camera together, or just one of them.</p></div>
+</div>
+</section>
+<section class="block">
+<h2>Controls</h2>
+<div class="keys">
+<div><kbd>A</kbd><span>Show or hide the orb</span></div>
+<div><kbd>Grip</kbd><span>Grab the orb with your other hand to open the ring</span></div>
+<div><kbd>Trigger</kbd><span>Click what the laser points at</span></div>
+<div><kbd>X</kbd><span>Camera ring</span></div>
+<div><kbd>G</kbd><span>Same ring on your monitor, mouse to click (keyboard)</span></div>
+</div>
+</section>
+<section class="block">
+<h2>Setup</h2>
+<ol>
+<li>Run <b>GiraffeChecker.exe</b>. Windows may warn you because it is unsigned.</li>
+<li>Pick Steam or Meta app.</li>
+<li>Close Gorilla Tag and press <b>Set up</b> once.</li>
+<li>Choose what to load, start the game and press <b>Inject</b>.</li>
+</ol>
+</section>
+<section class="block">
+<h2>Know before you use it</h2>
+<div class="limits">
+<p>Cheat warnings are clues. Lag can look like cheating and some cheats leave no trace, so check for yourself before reporting anyone.</p>
+<p>Only mods that announce themselves to the lobby can be listed.</p>
+<p>It does not run on a standalone Quest headset. Videos are large .avi files. Any mod can put your account at risk.</p>
+</div>
+</section>
+</main>
+<div class="coat"></div>
+<footer class="wrap"><p><small>A fan project. Not affiliated with or endorsed by Another Axiom.</small></p></footer>
+<script>
+const P=[{n:"PEANUT",pl:"Steam",fps:"90",made:"Mar 4, 2024",v:"Clean so far",m:"none detected",why:"nothing flagged",c:"#e8632a"},
+{n:"MOSSY",pl:"Quest",fps:"72",made:"Aug 19, 2025",v:"Suspicious",m:"Gorilla Watch",why:"teleporting",c:"#4fb06a",l:"warn"},
+{n:"ZOOMZ",pl:"Meta app",fps:"144",made:"Dec 1, 2026",v:"Cheating?",m:"Example menu",why:"cheat property",c:"#8b63d9",l:"bad"},
+{n:"BEAN",pl:"Steam",fps:"120",made:"Jan 30, 2023",v:"Clean so far",m:"none detected",why:"nothing flagged",c:"#3aa0d8"},
+{n:"NOODLE",pl:"Quest",fps:"80",made:"Jun 2, 2025",v:"Clean so far",m:"none detected",why:"nothing flagged",c:"#d9b13b"},
+{n:"PICKLE",pl:"Meta app",fps:"90",made:"Oct 11, 2024",v:"Clean so far",m:"GorillaShirts",why:"nothing flagged",c:"#d9559a"}];
+const T={Giraffe:["#261a12","#543821","#d98c1f","#ffb833"],Night:["#12171f","#2b384d","#1a8c80","#33f2d9"],Berry:["#240f24","#4d244d","#cc388c","#ff66bf"],Mint:["#0f241c","#1f4738","#249e66","#73ffa6"],Lava:["#210d0a","#4d1c17","#d9471a","#ff7326"],Ocean:["#0a172e","#1a3361","#2680d9","#59bfff"]};
+const NS="http://www.w3.org/2000/svg",ring=document.getElementById("ring"),tabs=document.getElementById("tabs"),sw=document.getElementById("sw");
+let view="Players",who=null,theme="Giraffe",chat="Off";
+function s(tag,a,text){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(text!==undefined)e.textContent=text;return e}
+function pt(r,d){const a=d*Math.PI/180;return (250+Math.sin(a)*r).toFixed(1)+" "+(250-Math.cos(a)*r).toFixed(1)}
+function wedge(i,n,lines,go,cls){const step=360/n,a=i*step-step/2+1,b=i*step+step/2-1,g=s("g",{class:"w"+(go?" go":"")+(cls?" "+cls:"")});
+g.append(s("path",{d:`M${pt(236,a)} A236 236 0 0 1 ${pt(236,b)} L${pt(124,b)} A124 124 0 0 0 ${pt(124,a)}Z`}));
+const [x,y]=pt(180,i*step).split(" ").map(Number);lines.forEach((l,k)=>g.append(s("text",{x:x,y:y+4+(k-(lines.length-1)/2)*16},l)));
+if(go){g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",lines.join(" "));g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}
+ring.append(g)}
+function label(y,text,size){ring.append(s("text",{x:250,y:y,style:"font-size:"+(size||14)+"px"},text))}
+function avatar(c,n){ring.append(s("circle",{cx:250,cy:250,r:48,fill:c}),s("text",{x:250,y:262,style:"font-size:34px"},n))}
+function draw(){ring.replaceChildren(s("circle",{class:"core",cx:250,cy:250,r:116}),s("circle",{class:"edge",cx:250,cy:250,r:119}),s("circle",{class:"edge",cx:250,cy:250,r:242}),s("path",{class:"sweep",d:`M${pt(242,0)} A242 242 0 0 1 ${pt(242,50)}`}));
+if(view==="Players"&&!who){P.forEach((p,i)=>wedge(i,P.length,[p.n,p.l?p.v:p.pl],()=>{who=p;draw()},p.l));label(180,P.length+" PLAYERS");avatar("#a0703f","?");label(330,"YOU")}
+else if(view==="Players"){[["VERDICT",who.v],["PLATFORM",who.pl],["FPS",who.fps],["MODS",who.m],["ACCOUNT MADE",who.made],["WHY",who.why]].forEach((r,i)=>wedge(i,6,r,null,i===0?who.l:""));label(180,who.n,18);avatar(who.c,who.n[0]);label(330,"click Players to go back",12)}
+else if(view==="Chat"){["In front","Right hand","Off","Left hand"].forEach((n,i)=>wedge(i,4,[(chat===n?"\u2713 ":"")+n],()=>{chat=n;draw()}));label(215,"YOUTUBE CHAT");label(245,"sam: hi stream!",13);label(266,"jo: nice orb",13);label(300,chat==="Off"?"hidden":"shown: "+chat.toLowerCase(),12)}
+else{Object.keys(T).forEach((n,i)=>wedge(i,6,[(theme===n?"\u2713 ":"")+n],()=>setTheme(n)));label(246,"COLORS",22);label(272,"pick a preset",13)}
+[...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===view))}
+function setTheme(n){theme=n;["--mbg","--mkey","--mhi","--morb"].forEach((k,i)=>document.documentElement.style.setProperty(k,T[n][i]));[...sw.children].forEach(b=>b.setAttribute("aria-pressed",b.title===n));draw()}
+for(const n of ["Players","Chat","Colors"]){const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{view=n;who=null;draw()};tabs.append(b)}
+for(const [n,c] of Object.entries(T)){const b=document.createElement("button");b.type="button";b.title=n;b.setAttribute("aria-label",n+" colors");b.setAttribute("aria-pressed",n===theme);b.style.background=c[2];b.onclick=()=>setTheme(n);sw.append(b)}
+draw();
+</script>
+</body>
+</html>
