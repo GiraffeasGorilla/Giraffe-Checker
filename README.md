@@ -1,3 +1,3 @@
-# Giraffe-Checker-Download
+# Giraffe-Checker
 
 This will be used for the giraffe checker website to be able to download the giraffe checker app.
